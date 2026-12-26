@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <project name="Project-CMCC-M811/android_device_cmcc_m811" path="device/cmcc/m811" remote="github" revision="f2c6e094a8d2154564031d6d54d63a9d57db34e4" upstream="refs/heads/cm-14.1"/>
+  <project name="Project-CMCC-M811/android_kernel_cmcc_m811" path="kernel/cmcc/m811" remote="github" revision="d88c3f127828594251179223771fb5add7774e31" upstream="refs/heads/m811-3.4"/>
+  <project name="Project-CMCC-M811/android_vendor_cmcc_m811" path="vendor/cmcc/m811" remote="github" revision="318f03b1ba4fd0c70d6d978816e4173afa999eae" upstream="refs/heads/cm-14.1"/>
+  <project name="platform/prebuilts/tools" path="prebuilts/tools" remote="aosp" revision="b5022f03051bf5ad63112659132e3ec0fa6af4ce" upstream="refs/tags/android-7.1.2_r36"/>
+</manifest>
