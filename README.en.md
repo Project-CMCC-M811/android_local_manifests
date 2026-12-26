@@ -3,8 +3,17 @@
 
 # M811 · LineageOS 14.1 pinned manifests
 
-**Local rehearsal. Severe heat on LT7423 v1. Do not flash. The three M811 repositories are unpublished and cannot be synced online yet.**
+**Experimental sources. Severe heat on an LT7423 v1 unit. Keep it powered off. Do not flash. The three components are unpublished. Online sync is unavailable.**
 
-The [platform manifest](cm-14.1.xml) pins 557 Android 7.1.2 projects. The [supplement](m811-14.1.xml) pins the device, kernel, extractor and AOSP host tools. Use both XML files together. Apply the supplement only in a fresh workspace to avoid overwriting a manually populated `prebuilts/tools`. The SHA-256 of sorted sha256sum output for its 179 files should be `4f35a5462ca62d1df86a4bbf212b4847b7fa747e9e4afa910f56be8d12348962`.
+Use the [platform manifest](cm-14.1.xml) and [device overlay](m811-14.1.xml) in a fresh workspace. They pin 557 Android 7.1.2 projects and three M811 components. Preserve copy, link and Git LFS rules. The target is `lineage_m811-userdebug` with the `m811_p1d.config` fragment. Planned links for the coordinated release include [14.1 status](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.en.md) and [build notes](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.en.md).
 
-See `LineageOS/versions/14.1` for product status and `vendor/cmcc/m811/README.en.md` for local inputs. The target is `lineage_m811-userdebug`. A full build remains unverified. No installation package is available. OpenAI Codex assembled the manifests from LineageOS, AOSP and project sources. Each component retains its license.
+## Prepare host tools separately
+
+The [host tool manifest](host-tools.json) pins a separate AOSP revision, tree, 179 required paths and content digest. Keep `prebuilts/tools` outside Repo management. Prepare the matching checkout outside the platform. Run the following commands from this manifest repository, using absolute paths for both variables. Initial staging requires a new destination. The second command only verifies content.
+
+```bash
+python3 -B scripts/host_tools.py "$PLATFORM" --source "$TOOLS_CHECKOUT"
+python3 -B scripts/host_tools.py "$PLATFORM"
+```
+
+OpenAI Codex wrote the [offline helper](scripts/host_tools.py) under [Apache-2.0](LICENSE). These manifests record provenance. Third-party licenses and notices remain in effect. No host binaries, stock inputs or images are distributed here.

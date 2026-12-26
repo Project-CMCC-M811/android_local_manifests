@@ -3,8 +3,17 @@
 
 # M811 · LineageOS 14.1 固定清单
 
-**本地演练。LT7423 v1 出现严重温升，请勿刷写。三个 M811 组件尚未发布，不能直接联网同步。**
+**实验源码。LT7423 v1 样机出现严重温升，保持断电，请勿刷写。三个组件尚未公开，当前不能直接联网同步。**
 
-[平台清单](cm-14.1.xml)固定 557 个 Android 7.1.2 项目。[补充清单](m811-14.1.xml)固定机型、内核、提取工具及 AOSP 主机工具。两份 XML 必须配套使用。仅在全新工作区使用补充清单，避免覆盖手工准备的 `prebuilts/tools`。该路径的 179 个文件按排序后的 sha256sum 输出计算 SHA-256 应为 `4f35a5462ca62d1df86a4bbf212b4847b7fa747e9e4afa910f56be8d12348962`。
+在空目录使用[平台清单](cm-14.1.xml)和[机型补充清单](m811-14.1.xml)，分别固定 557 个 Android 7.1.2 项目和 3 个 M811 组件。保留清单的复制、链接和 Git LFS 规则。目标为 `lineage_m811-userdebug`，附加配置为 `m811_p1d.config`。配套公开后的入口为 [14.1 状态](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.md)和[构建说明](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.md)。
 
-对应产品目录为 `LineageOS/versions/14.1`。先阅读 `vendor/cmcc/m811/README.md` 了解本机输入。目标为 `lineage_m811-userdebug`。未完成全量构建，暂无安装包。OpenAI Codex 整理清单。平台源自 LineageOS 和 AOSP，各组件保留原许可。
+## 单独准备主机工具
+
+[主机工具清单](host-tools.json)固定 AOSP 的独立提交、文件树、179 个所需路径及内容摘要。不要让 Repo 另行检出 `prebuilts/tools`。先在平台目录之外准备符合清单的独立本地检出。以下命令在本清单仓根运行，变量为两个目录的绝对路径。首次复制时目的目录必须不存在。第二条命令只检查内容。
+
+```bash
+python3 -B scripts/host_tools.py "$PLATFORM" --source "$TOOLS_CHECKOUT"
+python3 -B scripts/host_tools.py "$PLATFORM"
+```
+
+OpenAI Codex 编写[离线工具](scripts/host_tools.py)，适用 [Apache-2.0](LICENSE)。清单记录来源，第三方项目各自保留许可和声明。未随本仓分发主机工具、原厂输入或镜像。
