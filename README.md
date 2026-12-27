@@ -1,19 +1,29 @@
 <!-- source-language: zh-CN -->
-[English](README.en.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811)
+[English](README.en.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811) · [14.1 状态](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.md) · [构建说明](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.md)
 
-# M811 · LineageOS 14.1 固定清单
+# CMCC M811 · 源码清单
 
-**实验源码。LT7423 v1 样机出现严重温升，保持断电，请勿刷写。请先确认三个组件的固定提交均可取得。尚未验证完整联网同步。**
+**实验源码。LT7423 V1 样机严重发热，暂停上电，请勿刷写。**
 
-在空目录使用[平台清单](cm-14.1.xml)和[机型补充清单](m811-14.1.xml)，分别固定 557 个 Android 7.1.2 项目和 3 个 M811 组件。保留清单的复制、链接和 Git LFS 规则。目标为 `lineage_m811-userdebug`，附加配置为 `m811_p1d.config`。配套公开后的入口为 [14.1 状态](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.md)和[构建说明](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.md)。
+## LineageOS 14.1 · Android 7.1.2
+
+先查看[产品版本记录](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/sources.json)中的 `revision`，将本仓切换到对应提交，再按下表准备全新的平台目录。默认分支可能包含后续文档或源码调整。
+
+| 文件 | 用途 |
+|---|---|
+| [cm-14.1.xml](cm-14.1.xml) | 固定 557 个平台项目，保留复制、链接和 Git LFS 规则。 |
+| [m811-14.1.xml](m811-14.1.xml) | 指定机型、内核与 Vendor 仓的路径、分支和提交。 |
+| [host-tools.json](host-tools.json) | 记录独立 AOSP 工具仓的提交、文件树、179 个路径及内容摘要。 |
+
+三项设备组件均可匿名下载。完整平台联网同步尚未验证。
 
 ## 单独准备主机工具
 
-[主机工具清单](host-tools.json)固定 AOSP 的独立提交、文件树、179 个所需路径及内容摘要。不要让 Repo 另行检出 `prebuilts/tools`。先在平台目录之外准备符合清单的独立本地检出。以下命令在本清单仓根运行，变量为两个目录的绝对路径。首次复制时目的目录必须不存在。第二条命令只检查内容。
+不要让 Repo 另行检出 `prebuilts/tools`。在本仓根目录运行以下命令。`PLATFORM` 为平台根目录，`TOOLS_CHECKOUT` 为平台外的独立工具仓，均使用绝对路径。首次复制时目标路径必须不存在。第二条命令可单独运行以复核内容。
 
 ```bash
 python3 -B scripts/host_tools.py "$PLATFORM" --source "$TOOLS_CHECKOUT"
 python3 -B scripts/host_tools.py "$PLATFORM"
 ```
 
-OpenAI Codex 编写[离线工具](scripts/host_tools.py)，适用 [Apache-2.0](LICENSE)。清单记录来源，第三方项目各自保留许可和声明。未随本仓分发主机工具、原厂输入或镜像。
+OpenAI Codex 编写[离线工具](scripts/host_tools.py)，适用 [Apache-2.0](LICENSE)。第三方项目各自保留许可和声明。本仓不分发主机工具、原厂输入或镜像。

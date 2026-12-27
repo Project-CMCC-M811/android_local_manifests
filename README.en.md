@@ -1,19 +1,29 @@
 <!-- source-language: zh-CN -->
-[简体中文](README.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811)
+[简体中文](README.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811) · [14.1 status](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.en.md) · [Build notes](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.en.md)
 
-# M811 · LineageOS 14.1 pinned manifests
+# CMCC M811 · Source manifests
 
-**Experimental sources. Severe heat on an LT7423 v1 unit. Keep it powered off. Do not flash. Check availability of all three pinned components first. A complete online sync remains unverified.**
+**Experimental sources. Severe heat on an LT7423 V1 unit has halted powered tests. Do not flash.**
 
-Use the [platform manifest](cm-14.1.xml) and [device overlay](m811-14.1.xml) in a fresh workspace. They pin 557 Android 7.1.2 projects and three M811 components. Preserve copy, link and Git LFS rules. The target is `lineage_m811-userdebug` with the `m811_p1d.config` fragment. Planned links for the coordinated release include [14.1 status](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.en.md) and [build notes](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.en.md).
+## LineageOS 14.1 · Android 7.1.2
+
+Check out the `revision` listed in the [product record](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/sources.json) in this repository before preparing a fresh platform directory. The default branch can include later documentation or source changes.
+
+| File | Purpose |
+|---|---|
+| [cm-14.1.xml](cm-14.1.xml) | Pins 557 platform projects. Preserve copy, link and Git LFS rules. |
+| [m811-14.1.xml](m811-14.1.xml) | Specifies paths, branches and commits for the device, kernel and vendor repositories. |
+| [host-tools.json](host-tools.json) | Records a separate AOSP tools revision, tree, 179 paths and content digest. |
+
+All three device components can be cloned anonymously. A complete online platform sync is unverified.
 
 ## Prepare host tools separately
 
-The [host tool manifest](host-tools.json) pins a separate AOSP revision, tree, 179 required paths and content digest. Keep `prebuilts/tools` outside Repo management. Prepare the matching checkout outside the platform. Run the following commands from this manifest repository, using absolute paths for both variables. Initial staging requires a new destination. The second command only verifies content.
+Keep `prebuilts/tools` outside Repo management. Run these commands from this repository’s root. Set `PLATFORM` to the platform root and `TOOLS_CHECKOUT` to the separate tools checkout outside it. Use absolute paths. The destination must be new for the initial copy. Run the second command alone to recheck content.
 
 ```bash
 python3 -B scripts/host_tools.py "$PLATFORM" --source "$TOOLS_CHECKOUT"
 python3 -B scripts/host_tools.py "$PLATFORM"
 ```
 
-OpenAI Codex wrote the [offline helper](scripts/host_tools.py) under [Apache-2.0](LICENSE). These manifests record provenance. Third-party licenses and notices remain in effect. No host binaries, stock inputs or images are distributed here.
+OpenAI Codex wrote the [offline helper](scripts/host_tools.py) under [Apache-2.0](LICENSE). Third-party projects retain their licenses and notices. This repository distributes no host tools, stock inputs or images.
