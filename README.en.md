@@ -3,7 +3,7 @@
 
 # M811 · LineageOS 14.1 pinned manifests
 
-**Experimental sources. Severe heat on an LT7423 v1 unit. Keep it powered off. Do not flash. The three components are unpublished. Online sync is unavailable.**
+**Experimental sources. Severe heat on an LT7423 v1 unit. Keep it powered off. Do not flash. Check availability of all three pinned components first. A complete online sync remains unverified.**
 
 Use the [platform manifest](cm-14.1.xml) and [device overlay](m811-14.1.xml) in a fresh workspace. They pin 557 Android 7.1.2 projects and three M811 components. Preserve copy, link and Git LFS rules. The target is `lineage_m811-userdebug` with the `m811_p1d.config` fragment. Planned links for the coordinated release include [14.1 status](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.en.md) and [build notes](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.en.md).
 

@@ -3,7 +3,7 @@
 
 # M811 · LineageOS 14.1 固定清单
 
-**实验源码。LT7423 v1 样机出现严重温升，保持断电，请勿刷写。三个组件尚未公开，当前不能直接联网同步。**
+**实验源码。LT7423 v1 样机出现严重温升，保持断电，请勿刷写。请先确认三个组件的固定提交均可取得。尚未验证完整联网同步。**
 
 在空目录使用[平台清单](cm-14.1.xml)和[机型补充清单](m811-14.1.xml)，分别固定 557 个 Android 7.1.2 项目和 3 个 M811 组件。保留清单的复制、链接和 Git LFS 规则。目标为 `lineage_m811-userdebug`，附加配置为 `m811_p1d.config`。配套公开后的入口为 [14.1 状态](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.md)和[构建说明](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.md)。
 
